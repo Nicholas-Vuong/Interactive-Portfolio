@@ -4,6 +4,6 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "build": "echo 'Static site: no build step needed' && exit 0"
+    "build": "rm -rf dist && mkdir dist && cp -r index.html experience.html projects.html skills.html contact.html hangar.html css js assets dist/"
   }
 }
