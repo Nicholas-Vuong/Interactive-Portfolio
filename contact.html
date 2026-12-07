@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Nicholas Vuong</title>
+  <meta name="description" content="Get in touch with Nicholas Vuong by email or LinkedIn.">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body data-guide="reverb" data-hello="Comms channel open. Reverb standing by to relay your transmission.">
+  <header class="top"><div class="wrap">
+    <a class="logo" href="index.html"><svg class="cube" viewBox="0 0 26 28" aria-hidden="true"><polygon class="t" points="13,0 26,7 13,14 0,7"/><polygon class="l" points="0,7 13,14 13,28 0,21"/><polygon class="r" points="26,7 13,14 13,28 26,21"/></svg>NICHOLAS VUONG</a>
+    <button class="burger" aria-expanded="false" aria-controls="nav">MENU</button>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="index.html">Home</a><a href="experience.html">Experience</a><a href="projects.html">Projects</a><a href="skills.html">Skills</a><a href="hangar.html">Hangar</a><a href="contact.html">Contact</a>
+    </nav>
+  </div></header>
+  <div id="progress"></div>
+
+  <main>
+    <div class="banner" style="--hl:#2548bd">
+      <div class="stars"></div>
+      <div class="wrap">
+        <div class="kicker">COMMS ARRAY</div>
+        <h1>CONTACT</h1>
+        <p class="lead">Graduating May 2027. Pick a channel, or write a transmission right here.</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <div class="contact-grid">
+          <div data-stagger="left">
+            <div class="vx channel" style="--hl:var(--red)">
+              <div class="ico">@</div>
+              <div><b>EMAIL</b><span><a href="mailto:nicholas.k.vuong@gmail.com">nicholas.k.vuong@gmail.com</a></span></div>
+              <button class="btn small ghost" data-copy="nicholas.k.vuong@gmail.com">Copy</button>
+            </div>
+            <a class="vx channel lift" style="--hl:var(--blue)" href="https://linkedin.com/in/nicholas-vuong" target="_blank" rel="noopener">
+              <div class="ico">in</div>
+              <div><b>LINKEDIN</b><span>linkedin.com/in/nicholas-vuong</span></div>
+            </a>
+            <a class="vx channel lift" style="--hl:var(--yellow)" href="assets/Nicholas_Vuong_Resume.pdf" download>
+              <div class="ico">CV</div>
+              <div><b>RESUME</b><span>Download the one-page PDF</span></div>
+            </a>
+            <div class="vx channel" style="--hl:var(--green)">
+              <div class="ico">TX</div>
+              <div><b>BASE</b><span>Houston, TX · Texas A&amp;M University, Class of May 2027</span></div>
+            </div>
+          </div>
+
+          <form class="vx tx" id="tx" data-reveal="right" data-say="Write your message and I will hand it to your email app. Nothing is sent from this page.">
+            <div class="tx-head">
+              <h3>NEW TRANSMISSION</h3>
+              <div class="signal" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></div>
+            </div>
+            <label for="tx-name">CALLSIGN (YOUR NAME)</label>
+            <input id="tx-name" name="name" autocomplete="name" required>
+            <label for="tx-subject">SUBJECT</label>
+            <input id="tx-subject" name="subject" value="Hello from your portfolio">
+            <label for="tx-msg">MESSAGE</label>
+            <textarea id="tx-msg" name="message" required></textarea>
+            <button class="btn" type="submit">Transmit »</button>
+            <p class="note">This opens your email app with the message filled in. Nothing is sent or stored by this page.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">
+    <div>© 2026 Nicholas Vuong · Houston, TX<small>All bots are original voxel characters built for this site. Not affiliated with or endorsed by any toy or entertainment brand.</small></div>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="experience.html">Experience</a><a href="projects.html">Projects</a><a href="skills.html">Skills</a><a href="hangar.html">Hangar</a></nav>
+  </div></footer>
+
+  <script type="module" src="js/site.js"></script>
+  <script type="module">
+    const form = document.getElementById('tx');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(form);
+      const body = `${d.get('message')}\n\n— ${d.get('name')}`;
+      const url = `mailto:nicholas.k.vuong@gmail.com?subject=${encodeURIComponent(d.get('subject') || 'Hello')}&body=${encodeURIComponent(body)}`;
+      if (window.nvGuide) { window.nvGuide.say('Transmission packaged. Handing off to your email app now.', 4000); window.nvGuide.wave(); }
+      location.href = url;
+    });
+    form.addEventListener('input', () => { form.querySelectorAll('.signal i').forEach((i) => { i.style.animationDuration = '.45s'; }); clearTimeout(form._t); form._t = setTimeout(() => form.querySelectorAll('.signal i').forEach((i) => { i.style.animationDuration = ''; }), 600); });
+  </script>
+</body>
+</html>

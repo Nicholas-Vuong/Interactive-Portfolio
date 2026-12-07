@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Nicholas Vuong</title>
+  <meta name="description" content="Projects by Nicholas Vuong: Smart Caption Glasses (ESP32, BLE, Flask) and the ShareTea POS System (React, TypeScript, Node.js, PostgreSQL).">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body data-guide="buzzbolt" data-hello="Scout report: two builds ahead! Tap the diagram blocks and watch the build notes light up.">
+  <header class="top"><div class="wrap">
+    <a class="logo" href="index.html"><svg class="cube" viewBox="0 0 26 28" aria-hidden="true"><polygon class="t" points="13,0 26,7 13,14 0,7"/><polygon class="l" points="0,7 13,14 13,28 0,21"/><polygon class="r" points="26,7 13,14 13,28 26,21"/></svg>NICHOLAS VUONG</a>
+    <button class="burger" aria-expanded="false" aria-controls="nav">MENU</button>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="index.html">Home</a><a href="experience.html">Experience</a><a href="projects.html">Projects</a><a href="skills.html">Skills</a><a href="hangar.html">Hangar</a><a href="contact.html">Contact</a>
+    </nav>
+  </div></header>
+  <div id="progress"></div>
+
+  <main>
+    <div class="banner" style="--hl:#d9a310">
+      <div class="stars"></div>
+      <div class="wrap">
+        <div class="kicker">BUILD BAY</div>
+        <h1>PROJECTS</h1>
+        <p class="lead">Hardware that listens, software that sells tea. Each build comes with a system diagram you can poke at.</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+
+        <article class="vx project" style="--hl:var(--cyan)" data-reveal data-say="Glasses that caption speech in real time. Mic to ESP32 to Bluetooth to Flask and back. Zoom zoom!">
+          <header>
+            <div>
+              <div class="kicker">PROJECT 01 <span class="pulse">IN PROGRESS</span></div>
+              <h3>Smart Caption Glasses</h3>
+            </div>
+            <span class="when">JUN 2026 – PRESENT</span>
+          </header>
+          <div class="chips"><span class="chip">ESP32</span><span class="chip">INMP441</span><span class="chip">BLE</span><span class="chip">WIFI</span><span class="chip">PYTHON / FLASK</span><span class="chip">ARDUINO / C++</span></div>
+          <div class="cols">
+            <div>
+              <div class="flow-title">BUILD NOTES</div>
+              <ul>
+                <li data-k="a">Developed an ESP32-based assistive wearable integrating an INMP441 I2S microphone, Bluetooth (BLE), and a microdisplay to capture spoken audio and display real-time captions.</li>
+                <li data-k="b">Implemented embedded C++ firmware to capture and buffer audio data, transmitting packets via Bluetooth (BLE) to a Python backend for low-latency speech processing.</li>
+                <li data-k="c">Built a Flask REST API to process incoming audio streams, perform speech-to-text transcription and translation, and transmit real-time captions to the glasses for on-screen display.</li>
+              </ul>
+            </div>
+            <div class="flow" aria-label="Signal path from microphone to display">
+              <div class="flow-title">SIGNAL PATH · HOVER OR TAP A BLOCK</div>
+              <button class="node" data-k="a">INMP441 MICROPHONE<small>I2S mic captures spoken audio</small></button>
+              <div class="link" style="--i:0"></div>
+              <button class="node" data-k="b">ESP32 FIRMWARE<small>Embedded C++ captures and buffers audio</small></button>
+              <div class="link" style="--i:1"></div>
+              <button class="node" data-k="b">BLUETOOTH (BLE)<small>Audio packets sent to the Python backend</small></button>
+              <div class="link" style="--i:2"></div>
+              <button class="node" data-k="c">FLASK REST API<small>Speech-to-text transcription and translation</small></button>
+              <div class="link" style="--i:3"></div>
+              <button class="node" data-k="a c">MICRODISPLAY<small>Real-time captions on the glasses</small></button>
+              <div class="caption-demo" id="capdemo" aria-label="Simulated caption preview"></div>
+              <p class="note">Caption preview above is a simulation of the on-lens display.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="vx project" style="--hl:var(--yellow)" data-reveal data-say="A full point-of-sale system. React up front, Node and PostgreSQL in the back, 75,000+ records in the tank.">
+          <header>
+            <div>
+              <div class="kicker">PROJECT 02</div>
+              <h3>ShareTea POS System</h3>
+            </div>
+            <span class="when">DEC 2025</span>
+          </header>
+          <div class="chips"><span class="chip">REACT</span><span class="chip">TYPESCRIPT</span><span class="chip">POSTGRESQL</span><span class="chip">TAILWIND CSS</span><span class="chip">NODE.JS</span></div>
+          <div class="cols">
+            <div>
+              <div class="flow-title">BUILD NOTES</div>
+              <ul>
+                <li data-k="a">Engineered a React and TypeScript frontend using Tailwind CSS, building reusable components, state management, and dynamic form validation to support interactive POS workflows and order customization.</li>
+                <li data-k="b">Developed Node.js backend services and RESTful APIs with PostgreSQL, implementing relational database schemas, SQL queries, and server-side logic for authentication, transaction processing, inventory tracking, and analytics across 75,000+ records.</li>
+              </ul>
+            </div>
+            <div class="flow" aria-label="Architecture from interface to database">
+              <div class="flow-title">ARCHITECTURE · HOVER OR TAP A BLOCK</div>
+              <button class="node" data-k="a">REACT + TYPESCRIPT UI<small>Reusable components, state, form validation</small></button>
+              <div class="link" style="--i:0"></div>
+              <button class="node" data-k="a">TAILWIND CSS<small>POS workflows and order customization</small></button>
+              <div class="link" style="--i:1"></div>
+              <button class="node" data-k="b">NODE.JS REST APIS<small>Auth, transactions, inventory, analytics</small></button>
+              <div class="link" style="--i:2"></div>
+              <button class="node" data-k="b">POSTGRESQL<small>Relational schemas across 75,000+ records</small></button>
+            </div>
+          </div>
+        </article>
+
+        <div class="kicker" data-reveal>ALSO BUILT ON THE JOB</div>
+        <div class="mini" data-stagger data-say="Bonus loot from the mission log. The full story is on the Experience page.">
+          <a class="vx tile lift" href="experience.html" style="--hl:var(--red)"><span class="go">»</span><h3>GRAVITY GAME</h3><p>A physics-based platformer in C# and Unity: velocity and acceleration calculations, collision detection, and Rigidbody interactions through the FixedUpdate lifecycle.</p><div class="who">UNITY · 2022 – 2023</div></a>
+          <a class="vx tile lift" href="experience.html" style="--hl:var(--purple)"><span class="go">»</span><h3>LLM EVAL DASHBOARD</h3><p>An interactive HTML/SVG dashboard visualizing results from a multi-agent pipeline of independent LLM reviewers and a judge model.</p><div class="who">STEEL PARTNERS HOLDING · 2026</div></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">
+    <div>© 2026 Nicholas Vuong · Houston, TX<small>All bots are original voxel characters built for this site. Not affiliated with or endorsed by any toy or entertainment brand.</small></div>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="experience.html">Experience</a><a href="skills.html">Skills</a><a href="hangar.html">Hangar</a><a href="contact.html">Contact</a></nav>
+  </div></footer>
+
+  <script type="module" src="js/site.js"></script>
+  <script type="module">
+    // link diagram blocks to their build notes
+    document.querySelectorAll('.project').forEach((p) => {
+      const lis = [...p.querySelectorAll('li[data-k]')], nodes = [...p.querySelectorAll('.node')];
+      let pinned = null;
+      const light = (keys) => {
+        lis.forEach((li) => li.classList.toggle('hot', !!keys && keys.includes(li.dataset.k)));
+        nodes.forEach((n) => n.classList.toggle('hot', !!keys && n.dataset.k.split(' ').some((k) => keys.includes(k))));
+      };
+      nodes.forEach((n) => {
+        const keys = n.dataset.k.split(' ');
+        n.addEventListener('mouseenter', () => light(keys));
+        n.addEventListener('focus', () => light(keys));
+        n.addEventListener('mouseleave', () => light(pinned));
+        n.addEventListener('click', () => { pinned = pinned && pinned.join() === keys.join() ? null : keys; light(pinned); });
+      });
+      lis.forEach((li) => {
+        li.addEventListener('mouseenter', () => light([li.dataset.k]));
+        li.addEventListener('mouseleave', () => light(pinned));
+      });
+    });
+    // simulated caption stream for the glasses
+    const el = document.getElementById('capdemo');
+    const lines = ['Hello, nice to meet you.', 'Can you repeat that, please?', 'The meeting starts at three.', 'Hola, mucho gusto. → Hello, nice to meet you.'];
+    let li = 0, ci = 0;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) el.textContent = lines[0];
+    else (function type() {
+      const s = lines[li];
+      el.textContent = s.slice(0, ci++);
+      if (ci <= s.length) setTimeout(type, 55);
+      else setTimeout(() => { ci = 0; li = (li + 1) % lines.length; type(); }, 1700);
+    })();
+  </script>
+</body>
+</html>

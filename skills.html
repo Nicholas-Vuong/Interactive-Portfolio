@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skills | Nicholas Vuong</title>
+  <meta name="description" content="Nicholas Vuong's technical skills: languages, frameworks, databases and developer tools, mapped to where they were used.">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body data-guide="cyclox" data-hello="Skill matrix online. Select any block and I will report where it was deployed.">
+  <header class="top"><div class="wrap">
+    <a class="logo" href="index.html"><svg class="cube" viewBox="0 0 26 28" aria-hidden="true"><polygon class="t" points="13,0 26,7 13,14 0,7"/><polygon class="l" points="0,7 13,14 13,28 0,21"/><polygon class="r" points="26,7 13,14 13,28 26,21"/></svg>NICHOLAS VUONG</a>
+    <button class="burger" aria-expanded="false" aria-controls="nav">MENU</button>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="index.html">Home</a><a href="experience.html">Experience</a><a href="projects.html">Projects</a><a href="skills.html">Skills</a><a href="hangar.html">Hangar</a><a href="contact.html">Contact</a>
+    </nav>
+  </div></header>
+  <div id="progress"></div>
+
+  <main>
+    <div class="banner" style="--hl:#8a4be0">
+      <div class="stars"></div>
+      <div class="wrap">
+        <div class="kicker">TECH MATRIX</div>
+        <h1>SKILLS</h1>
+        <p class="lead">Every block is a tool in the kit. Filter the grid, then select a block to see where it has been used in the field.</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <div class="filters" role="group" aria-label="Filter skills" data-reveal>
+          <button class="btn small ghost" data-f="all" aria-pressed="true">All</button>
+          <button class="btn small ghost" data-f="lang" aria-pressed="false">Languages</button>
+          <button class="btn small ghost" data-f="fw" aria-pressed="false">Frameworks</button>
+          <button class="btn small ghost" data-f="db" aria-pressed="false">Databases</button>
+          <button class="btn small ghost" data-f="tool" aria-pressed="false">Dev tools</button>
+          <button class="btn small ghost" data-f="field" aria-pressed="false">Field-tested</button>
+        </div>
+        <div id="matrix"></div>
+        <div class="vx readout" id="readout" aria-live="polite" style="--hl:var(--purple)"><b>AWAITING INPUT</b><span>Select a block to see where it shows up on the résumé.</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">
+    <div>© 2026 Nicholas Vuong · Houston, TX<small>All bots are original voxel characters built for this site. Not affiliated with or endorsed by any toy or entertainment brand.</small></div>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="experience.html">Experience</a><a href="projects.html">Projects</a><a href="hangar.html">Hangar</a><a href="contact.html">Contact</a></nav>
+  </div></footer>
+
+  <script type="module" src="js/site.js"></script>
+  <script type="module">
+    // "used" only lists places the résumé explicitly names the skill
+    const GROUPS = [
+      { id: 'lang', name: 'LANGUAGES', color: 'var(--cyan)', say: 'Twelve languages indexed. Logical.', items: [
+        ['C++', 'NASA NVERSE simulation components · Smart Caption Glasses firmware'],
+        ['C', ''],
+        ['C#', '16 Unity applications · Gravity Game'],
+        ['Java', ''],
+        ['Python', 'Steel Partners LLM agent · Newmark AI tools · Smart Caption Glasses backend'],
+        ['TypeScript', 'ShareTea POS frontend'],
+        ['JavaScript', ''],
+        ['SQL', 'Newmark database automation · ShareTea POS queries'],
+        ['HTML', 'Steel Partners HTML/SVG evaluation dashboard'],
+        ['CSS', ''], ['JSON', ''], ['XML', ''],
+      ] },
+      { id: 'fw', name: 'FRAMEWORKS / LIBRARIES', color: 'var(--yellow)', say: 'Frameworks. Structures built on structures. Efficient.', items: [
+        ['React', 'ShareTea POS frontend'],
+        ['Node.js', 'ShareTea POS backend services and REST APIs'],
+        ['Next.js', ''],
+        ['TailwindCSS', 'ShareTea POS interface'],
+        ['Spring Boot', ''], ['React Native', ''], ['Vite.js', ''],
+      ] },
+      { id: 'db', name: 'DATABASES', color: 'var(--green)', say: 'Data stores. I approve of anything that remembers everything.', items: [
+        ['PostgreSQL', 'ShareTea POS: relational schemas across 75,000+ records'],
+        ['MongoDB', ''], ['Oracle DB', ''], ['Firebase', ''],
+      ] },
+      { id: 'tool', name: 'DEVELOPER TOOLS', color: 'var(--pink)', say: 'Developer tools, from version control to full simulation engines.', items: [
+        ['Git', ''], ['GitHub', ''], ['GitLab', ''], ['AWS', ''],
+        ['Azure', 'NASA: computer vision pipelines for human pose estimation'],
+        ['Confluence', ''],
+        ['Unreal Engine', 'NASA NVERSE: lunar simulations, custom plugins, mixed reality'],
+        ['Unity Engine', '16 interactive applications · Gravity Game'],
+        ['JIRA', ''], ['NASA Trick', ''],
+      ] },
+    ];
+    const matrix = document.getElementById('matrix'), readout = document.getElementById('readout');
+    matrix.innerHTML = GROUPS.map((g) => `
+      <div class="skill-group" data-g="${g.id}" style="--hl:${g.color}" data-say="${g.say}">
+        <h3>${g.name} <span>${g.items.length} BLOCKS</span></h3>
+        <div class="skills">${g.items.map(([n, u], i) => `<button class="skill" style="--i:${i}" data-reveal="pop" data-name="${n}" data-used="${u}" aria-pressed="false">${n}${u ? '<i title="Field-tested"></i>' : ''}<small>${u ? '★ Field-tested' : 'In the toolkit'}</small></button>`).join('')}</div>
+      </div>`).join('');
+    if (window.nvReveal) window.nvReveal();
+    const skills = [...matrix.querySelectorAll('.skill')];
+    function select(btn) {
+      skills.forEach((s) => { s.classList.toggle('on', s === btn); s.setAttribute('aria-pressed', s === btn); });
+      const name = btn.dataset.name, used = btn.dataset.used;
+      readout.style.setProperty('--hl', getComputedStyle(btn).getPropertyValue('--hl'));
+      readout.innerHTML = `<b>${name.toUpperCase()}</b><span>${used ? 'Used in: ' + used + '.' : 'Listed in the toolkit. Ask me about it.'}</span>`;
+      if (window.nvGuide) window.nvGuide.say(used ? `${name}: deployed in ${used.split(' · ').length} place${used.includes(' · ') ? 's' : ''}. Analysis below.` : `${name}: catalogued and ready for deployment.`, 3200);
+    }
+    matrix.addEventListener('click', (e) => { const b = e.target.closest('.skill'); if (b) select(b); });
+    document.querySelectorAll('.filters .btn').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('.filters .btn').forEach((o) => o.setAttribute('aria-pressed', o === b));
+      const f = b.dataset.f;
+      skills.forEach((s) => {
+        const g = s.closest('.skill-group').dataset.g;
+        s.classList.toggle('dim', !(f === 'all' || f === g || (f === 'field' && s.dataset.used)));
+      });
+    }));
+  </script>
+</body>
+</html>
