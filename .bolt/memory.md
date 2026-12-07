@@ -19,9 +19,11 @@
 ## Decisions, constraints & rationale
 
 - Built as plain HTML pages rather than a framework — keeps it lightweight and instantly previewable; preserve this when making changes.
+- Deployment failed with npm ENOENT (no `package.json`) because the project has no build step; fixed by adding a minimal `package.json` with a no-op build command so the deployment pipeline succeeds without altering the static site. If deployment errors recur, first check pipeline assumptions vs. the static-file structure.
 
 ## Open questions & assumptions
 
 - User's name and actual content of each page not yet known.
 - Whether the intro animation should play on every visit or once per visitor is unconfirmed.
 - User may report visual mismatches ("looks different than expected") — details pending.
+- Whether the added `package.json` causes issues in local preview is unconfirmed; user has not yet retried deployment.
